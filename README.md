@@ -89,3 +89,17 @@ Python · NumPy · Pandas · Matplotlib · Seaborn · Scikit-learn · XGBoost ·
 - Probability calibration and uncertainty quantification.
 - Weighted voting and stacking-based ensemble methods.
 
+## 7. Reproducibility
+
+### Dataset
+
+The dataset is available from the [Kaggle Titanic Competition](https://www.kaggle.com/competitions/titanic/data).
+
+### Instructions
+
+1. Clone this repository.
+2. Download `train.csv` and `test.csv` from Kaggle.
+3. Place both files in a folder named `data`.
+4. Install the required dependencies using `pip install -r requirements.txt`.
+5. Open `titanic-survival-prediction.ipynb` and execute all cells.
+
