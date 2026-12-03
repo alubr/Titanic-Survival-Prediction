@@ -50,25 +50,37 @@ Implemented five-fold stratified cross-validation to assess generalisation perfo
 
 ## 3. Results
 
-| Model | Validation Accuracy | ROC-AUC | Log Loss |
-|---|---:|---:|---:|
-| Logistic Regression | 78.17% | 0.8657 | 0.4232 |
-| Decision Tree | 80.71% | 0.7784 | 6.6276 |
-| Random Forest | 84.26% | 0.8963 | 0.8810 |
-| Gradient Boosting | 81.73% | 0.9078 | 0.3675 |
-| XGBoost | 85.28% | 0.9094 | 0.3555 |
-| LightGBM | 82.74% | 0.9098 | 0.3560 |
-| Soft Voting (All Models) | **85.79%** | 0.9045 | 0.3631 |
-| Soft Voting (Without DT) | 84.77% | 0.9078 | 0.3614 |
+### Cross-Validation Results
 
-The experiments demonstrated that including more classifiers does not necessarily improve every aspect of predictive performance. In particular, removing the Decision Tree from the ensemble improved ROC-AUC and Log Loss, despite a slight decrease in validation accuracy.
+To further evaluate model generalisation and predictive stability, five-fold stratified cross-validation was performed on the training subset, using Accuracy, ROC-AUC and Log Loss as evaluation metrics. The standard deviation of accuracy across folds was also calculated to assess performance variability.
 
-The final five-model soft-voting ensemble achieved:
+| Model | Mean CV Accuracy (%) | Accuracy SD (pp) | CV ROC-AUC | CV Log Loss |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 81.5483 | 2.8558 | 0.8582 | 0.4422 |
+| Decision Tree | 77.0837 | 2.7233 | 0.7465 | 7.5871 |
+| Random Forest | 79.5246 | 5.2823 | 0.8381 | 1.2942 |
+| Gradient Boosting | 81.6891 | 3.9245 | 0.8581 | 0.4373 |
+| XGBoost | **82.6984** | 3.9533 | 0.8643 | 0.4300 |
+| LightGBM | 82.1239 | 3.3862 | 0.8576 | 0.4388 |
+| Voting: All Six | 81.8351 | 3.6284 | 0.8611 | 0.4404 |
+| Voting: Without DT | 82.5566 | 3.2883 | **0.8656** | 0.4272 |
+| Voting: Without LR | 81.2574 | 3.9571 | 0.8575 | 0.4543 |
+| Voting: Without DT & LR | 82.4096 | 4.0777 | 0.8634 | 0.4352 |
+| Voting: Boosting Only | 82.4096 | 4.0777 | 0.8631 | 0.4308 |
+| Voting: LR + Boosting | 82.5566 | 3.1270 | 0.8649 | **0.4256** |
 
-- **Kaggle public leaderboard accuracy: 78.468%**
-- **Mean cross-validation accuracy: 82.56%**
-- **Cross-validation ROC-AUC: 0.8656**
-- **Cross-validation accuracy standard deviation: 3.29 percentage points**
+### Analysis and Discussion
+
+- **Predictive accuracy:** XGBoost achieved the highest mean cross-validation accuracy of 82.70%.
+- **Discriminative performance:** Removing the Decision Tree from the soft-voting ensemble resulted in the highest ROC-AUC of 0.8656.
+- **Probabilistic performance:** Combining Logistic Regression with boosting-based classifiers achieved the lowest Log Loss of 0.4256.
+- **Predictive stability:** Selected ensembles exhibited lower accuracy variability across folds than XGBoost.
+
+These experimental results suggest that increasing the number of classifiers in an ensemble does not necessarily improve its generalisation performance. Ensemble composition influences the trade-off between classification accuracy, discriminative ability, probabilistic predictive performance and stability.
+
+Considering these evaluation metrics, the soft-voting ensemble excluding the Decision Tree was selected for the final submission, achieving a Kaggle public leaderboard accuracy of **78.468%**.
+
+However, the relatively small differences between the leading models do not establish statistically significant superiority. Further investigation through repeated cross-validation and statistical comparison would be beneficial.
 
 ## 4. Key Findings
 
