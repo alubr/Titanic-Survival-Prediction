@@ -1,5 +1,6 @@
 # Titanic-Survival-Prediction
-This is my first project, consisting of statistical machine learning and ensemble methods for Titanic survival prediction with python
+
+A statistical machine learning project investigating model generalisation, feature engineering and ensemble learning through the Kaggle Titanic survival prediction challenge with Python.
 
 ## 1. Project Overview
 
